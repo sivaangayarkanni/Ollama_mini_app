@@ -15,6 +15,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import sys
 
 import ollama
@@ -22,7 +23,7 @@ import ollama
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-LANGUAGE_MODEL = "hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF"
+LANGUAGE_MODEL = "llama3.2:3b"  # if RAM is tight, use "hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF" instead
 EMBEDDING_MODEL = "hf.co/CompendiumLabs/bge-base-en-v1.5-gguf"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -44,13 +45,42 @@ Context:
 # ---------------------------------------------------------------------------
 # Knowledge base + embedding cache
 # ---------------------------------------------------------------------------
-def load_chunks(path=KNOWLEDGE_FILE):
-    """Return the fact lines from the knowledge file (skip blanks and # comments)."""
+SECTION_HEADER = re.compile(r"^#\s*=+\s*(.+?)\s*=+\s*$")
+
+
+def load_entries(path=KNOWLEDGE_FILE):
+    """Return [(section, fact), ...] from the knowledge file.
+
+    Blank lines and # comments are skipped. A comment of the form
+    "# ===== Section =====" sets the section for the facts that follow.
+    """
     if not os.path.exists(path):
         sys.exit(f"Knowledge file not found: {path}\nCreate about_me.txt with one fact per line.")
+    entries, section = [], ""
     with open(path, "r", encoding="utf-8") as f:
-        lines = [line.strip() for line in f]
-    return [line for line in lines if line and not line.startswith("#")]
+        for raw in f:
+            line = raw.strip()
+            header = SECTION_HEADER.match(line)
+            if header:
+                section = header.group(1).strip()
+            elif line and not line.startswith("#"):
+                entries.append((section, line))
+    return entries
+
+
+def load_chunks(path=KNOWLEDGE_FILE):
+    """Return just the fact lines from the knowledge file."""
+    return [fact for _, fact in load_entries(path)]
+
+
+def embedding_text(section, fact):
+    """Text that gets embedded for a fact: prefixed with its section name.
+
+    The section name (e.g. "Projects", "Personal") helps broad questions like
+    "Tell me about her projects" retrieve the right facts. Only the plain fact
+    is shown to the chat model.
+    """
+    return f"{section}: {fact}" if section else fact
 
 
 def _hash_chunks(chunks):
@@ -64,13 +94,17 @@ def embed_text(text):
     return list(response["embeddings"][0])
 
 
-def build_vector_db(chunks, cache_file=CACHE_FILE):
-    """Return [(chunk, embedding), ...], using a local cache when nothing changed.
+def build_vector_db(entries, cache_file=CACHE_FILE):
+    """Return [(fact, embedding), ...], using a local cache when nothing changed.
 
-    The cache is rebuilt when about_me.txt changes or a different embedding
-    model is configured.
+    `entries` is a list of (section, fact) pairs. Each fact is embedded together
+    with its section name. The cache is rebuilt when about_me.txt changes
+    (including section headings) or a different embedding model is configured.
     """
-    content_hash = _hash_chunks(chunks)
+    entries = [("", e) if isinstance(e, str) else tuple(e) for e in entries]
+    facts = [fact for _, fact in entries]
+    embed_inputs = [embedding_text(section, fact) for section, fact in entries]
+    content_hash = _hash_chunks(embed_inputs)
 
     if os.path.exists(cache_file):
         try:
@@ -79,18 +113,18 @@ def build_vector_db(chunks, cache_file=CACHE_FILE):
             if (
                 cache.get("hash") == content_hash
                 and cache.get("embedding_model") == EMBEDDING_MODEL
-                and len(cache.get("chunks", [])) == len(chunks)
+                and len(cache.get("chunks", [])) == len(facts)
             ):
-                print(f"Loaded {len(chunks)} facts from cache ({os.path.basename(cache_file)}).")
+                print(f"Loaded {len(facts)} facts from cache ({os.path.basename(cache_file)}).")
                 return list(zip(cache["chunks"], cache["embeddings"]))
         except (json.JSONDecodeError, KeyError, OSError):
             pass  # corrupt cache -> rebuild
 
-    print(f"Embedding {len(chunks)} facts from {os.path.basename(KNOWLEDGE_FILE)} (first run or file changed)...")
+    print(f"Embedding {len(facts)} facts from {os.path.basename(KNOWLEDGE_FILE)} (first run or file changed)...")
     embeddings = []
-    for i, chunk in enumerate(chunks, start=1):
-        embeddings.append(embed_text(chunk))
-        print(f"  Embedded {i}/{len(chunks)}", end="\r", flush=True)
+    for i, text in enumerate(embed_inputs, start=1):
+        embeddings.append(embed_text(text))
+        print(f"  Embedded {i}/{len(facts)}", end="\r", flush=True)
     print()
 
     try:
@@ -99,7 +133,7 @@ def build_vector_db(chunks, cache_file=CACHE_FILE):
                 {
                     "embedding_model": EMBEDDING_MODEL,
                     "hash": content_hash,
-                    "chunks": chunks,
+                    "chunks": facts,
                     "embeddings": embeddings,
                 },
                 f,
@@ -107,7 +141,7 @@ def build_vector_db(chunks, cache_file=CACHE_FILE):
     except OSError as exc:
         print(f"(Could not write cache file: {exc})")
 
-    return list(zip(chunks, embeddings))
+    return list(zip(facts, embeddings))
 
 
 # ---------------------------------------------------------------------------
@@ -204,10 +238,10 @@ def main():
 
     check_ollama_ready()
 
-    chunks = load_chunks()
-    if not chunks:
+    entries = load_entries()
+    if not entries:
         sys.exit("about_me.txt has no facts. Add one fact per line and try again.")
-    vector_db = build_vector_db(chunks)
+    vector_db = build_vector_db(entries)
 
     print("\nHi! Ask me anything about Sivaangayarkanni S. Type 'exit' or 'quit' to stop.\n")
 

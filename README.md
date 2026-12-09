@@ -8,7 +8,7 @@ All the facts live in [`about_me.txt`](about_me.txt), and both AI models run loc
 1. **Load**: `main.py` reads `about_me.txt`. Each non-empty line that doesn't start with `#` is one fact ("chunk").
 2. **Embed**: each fact is turned into an embedding (a list of numbers that represents its meaning) by the embedding model `hf.co/CompendiumLabs/bge-base-en-v1.5-gguf`. The embeddings are saved to `embeddings.json`, so later runs start instantly. The cache is rebuilt automatically whenever `about_me.txt` changes.
 3. **Retrieve**: your question is embedded the same way, and the **top 4** facts with the highest cosine similarity are picked.
-4. **Generate**: those facts are put into the system prompt as **context**, with the instruction to answer only from the context and to say it doesn't know otherwise. The language model `hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF` then streams the answer.
+4. **Generate**: those facts are put into the system prompt as **context**, with the instruction to answer only from the context and to say it doesn't know otherwise. The language model `llama3.2:3b` then streams the answer.
 5. **Repeat**: the chatbot keeps asking for questions until you type `exit` or `quit`.
 
 ## Setup on Windows
@@ -17,8 +17,9 @@ All the facts live in [`about_me.txt`](about_me.txt), and both AI models run loc
 2. **Pull the two models** (in PowerShell or Command Prompt):
    ```powershell
    ollama pull hf.co/CompendiumLabs/bge-base-en-v1.5-gguf
-   ollama pull hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF
+   ollama pull llama3.2:3b
    ```
+   `llama3.2:3b` is the default chat model. If your RAM is tight, the smaller 1B model also works: run `ollama pull hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF` and set `LANGUAGE_MODEL` to it at the top of `main.py`.
 3. **Get the project and install Python dependencies** (needs Python 3.9+):
    ```powershell
    git clone https://github.com/sivaangayarkanni/Ollama_mini_app.git
@@ -57,21 +58,25 @@ You: What hackathons has she won or been a finalist in?
 
 - Write **one self-contained fact per line**, in the **third person**, and include her name, e.g.
   `Sivaangayarkanni S is a B.Tech AI & Data Science student at Sri Eshwar College of Engineering, Coimbatore.`
-- For broad questions like "What are her projects?" or "What internships has she done?", a **summary line** that lists everything in that section works best, because the small 1B model answers best when one retrieved fact already contains the full list. The file already has summary lines such as `Sivaangayarkanni S's internships: ...`.
-- Lines starting with `#` are comments and blank lines are ignored, so you can use them to group topics.
+- For broad questions like "What are her projects?" or "What internships has she done?", a **summary line** that lists everything in that section works best, because the small chat model answers best when one retrieved fact already contains the full list. The file already has summary lines such as `Sivaangayarkanni S's internships: ...`.
+- Lines starting with `#` are comments and blank lines are ignored. A comment like `# ===== Projects =====` starts a section: the section name is added in front of each fact when it is embedded (not in the answer), which helps broad questions such as "Tell me about her projects" find the right facts.
 - Save the file and run `python main.py` again. The embeddings cache is rebuilt automatically.
 - Don't add private details such as phone numbers, emails, addresses or roll numbers, because this repository is public.
 
 ### Personal
 
-Everyday personal facts (hobbies, favourites, hometown, languages she speaks, and so on) can go under the `# ===== Personal =====` heading at the bottom of `about_me.txt`. Remove the `#` in front of the example lines or add new ones, one fact per line, for example:
+The `# ===== Personal =====` heading at the bottom of `about_me.txt` holds everyday personal facts. It currently contains:
 
 ```text
 # ===== Personal =====
-Sivaangayarkanni S's favourite hobby is <hobby>.
-Sivaangayarkanni S's hometown is <town>.
-Sivaangayarkanni S can speak <language 1> and <language 2>.
+# Add more everyday personal facts below, one per line.
+Personal: Sivaangayarkanni S is from Madurai, Tamil Nadu, enjoys dance, and her favourite food is pesarattu.
+Sivaangayarkanni S's hometown is Madurai, Tamil Nadu.
+Sivaangayarkanni S's hobby is dance.
+Sivaangayarkanni S's favourite food is pesarattu, the Andhra green moong dal dosa.
 ```
+
+To add more, write one fact per line under that heading, in the third person and naming her, for example `Sivaangayarkanni S can speak <language>.`
 
 Only add facts that are true. The chatbot answers only from this file.
 

@@ -85,5 +85,8 @@ Sivaangayarkanni S built Outbound Email Deliverability, a playbook for getting e
 Sivaangayarkanni S built a Personal Finance AI Assistant in Next.js and TypeScript with Hugging Face expense categorisation, Chart.js insights and NextAuth/JWT authentication.
 
 # ===== Personal =====
-# Add everyday personal facts below, one per line, for example:
-# Sivaangayarkanni S's favourite hobby is <hobby>.
+# Add more everyday personal facts below, one per line.
+Personal: Sivaangayarkanni S is from Madurai, Tamil Nadu, enjoys dance, and her favourite food is pesarattu.
+Sivaangayarkanni S's hometown is Madurai, Tamil Nadu.
+Sivaangayarkanni S's hobby is dance.
+Sivaangayarkanni S's favourite food is pesarattu, the Andhra green moong dal dosa.
