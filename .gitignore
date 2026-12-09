@@ -1,1 +1,4 @@
 ollama/
+embeddings.json
+__pycache__/
+.venv/

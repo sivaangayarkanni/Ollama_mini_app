@@ -1,0 +1,89 @@
+# About Sivaangayarkanni S: knowledge base for the RAG chatbot.
+# One self-contained fact per line, written in third person. Lines starting with # and blank lines are ignored.
+# Sources: her portfolio https://sivaangayarkanni-portfolio.vercel.app and her public GitHub https://github.com/sivaangayarkanni
+
+# ===== Education =====
+Sivaangayarkanni S's education: B.Tech AI & Data Science at Sri Eshwar College of Engineering, Coimbatore (2024-2028), CGPA 8.0.
+Sivaangayarkanni S is a B.Tech AI & Data Science student at Sri Eshwar College of Engineering, Coimbatore.
+Sivaangayarkanni S is studying B.Tech AI & Data Science from 2024 to 2028 and has a CGPA of 8.0.
+Sivaangayarkanni S completed her schooling at Sri Aurobindo Mira Universal School, scoring 83.83% (2022-2024) and 83.84% (2021-2022).
+The portfolio of Sivaangayarkanni S is titled "Sivaangayarkanni S — Cloud, DevOps & AI Engineer".
+
+# ===== Online profiles =====
+Sivaangayarkanni S's GitHub username is sivaangayarkanni and her GitHub profile is https://github.com/sivaangayarkanni.
+Sivaangayarkanni S's portfolio website is https://sivaangayarkanni-portfolio.vercel.app.
+Sivaangayarkanni S's LinkedIn profile is https://www.linkedin.com/in/sivaangayarkanni-sathyan/.
+Sivaangayarkanni S's LeetCode profile is https://leetcode.com/u/sivaangayarkanni_21/.
+
+# ===== Internships =====
+Sivaangayarkanni S's internships: DevOps Intern at Springer Capital (2026), DevOps Intern at VSphere (an internal internship of Sri Eshwar College of Engineering, 2026), AI Intern at Codec Technologies (December 2025 - January 2026) and MERN Stack Intern at Infoziant (December 2025).
+Sivaangayarkanni S has completed 4 internships so far.
+Sivaangayarkanni S worked as a DevOps Intern at Springer Capital in 2026.
+At Springer Capital, Sivaangayarkanni S did CI/CD support, environment setup, container and pipeline work, and cloud/ops troubleshooting to make builds, deploys and monitoring more reliable.
+Sivaangayarkanni S did a DevOps internship at VSphere, an internal internship of Sri Eshwar College of Engineering, in 2026.
+At VSphere, Sivaangayarkanni S automated build-and-deploy workflows with GitHub Actions, Docker and Kubernetes, and used Linux, Python and AWS for environment setup and monitoring.
+Sivaangayarkanni S completed the VSphere assessment on pipeline reliability, observability and release troubleshooting.
+Sivaangayarkanni S was an AI Intern at Codec Technologies from December 2025 to January 2026.
+At Codec Technologies, Sivaangayarkanni S trained a 5-layer TensorFlow CNN on MNIST (70,000 images) to 99.6% test accuracy and built an object-oriented Python chatbot with fuzzy intent matching across 7 intents.
+Sivaangayarkanni S was a MERN Stack Intern at Infoziant in December 2025.
+At Infoziant, Sivaangayarkanni S designed 21 REST endpoints over 4 MongoDB models with JWT authentication for a CRM, plus 10 React pages with protected routes and CRUD.
+Sivaangayarkanni S is seeking internships in AI/ML, DevOps, cloud and full-stack development.
+
+# ===== Skills =====
+Sivaangayarkanni S's skills include Python, Java, JavaScript, C++, SQL, AWS, Docker, Kubernetes, Terraform, Ansible, GitHub Actions, CI/CD, Go and eBPF, Prometheus, Grafana, Nomad, PostgreSQL, MongoDB, MySQL and Redis.
+Sivaangayarkanni S's programming languages are Python, Java, JavaScript, C++ and SQL.
+Sivaangayarkanni S works with AWS services such as EC2, S3, IAM, VPC, RDS and Lambda.
+Sivaangayarkanni S works with Docker, Kubernetes, Terraform, Ansible, GitHub Actions and CI/CD.
+Sivaangayarkanni S has experience with REST APIs, microservices and serverless computing with AWS Lambda.
+Sivaangayarkanni S works with the databases PostgreSQL, MongoDB and MySQL, and with Redis.
+Sivaangayarkanni S's DevOps and monitoring tools include Git, Linux, Bash, Prometheus, Grafana, Grafana Loki, Promtail, Nomad, MLflow, ArgoCD and Helm.
+Sivaangayarkanni S knows networking topics such as TCP/IP, DNS, load balancing and SSH.
+Sivaangayarkanni S knows email security topics such as SMTP/TLS, SPF, DKIM and DMARC.
+Sivaangayarkanni S's core concepts include data structures and algorithms, object-oriented programming (OOP), system design, DevOps, full-stack development, machine learning and Agile/Scrum.
+Sivaangayarkanni S also works with Go and eBPF, as shown by her Kardia project on her portfolio.
+
+# ===== Certifications =====
+Sivaangayarkanni S's certifications include AWS Certified Cloud Practitioner (CLF-C02), Cambridge Linguaskill Business (CEFR B2), AWS DevOps Engineer Professional (DOP-C02) Prep Course (Udemy), Model Context Protocol (Anthropic) and AI Python for Beginners (DeepLearning.AI).
+Sivaangayarkanni S has completed the AWS Certified Cloud Practitioner (CLF-C02) exam.
+Sivaangayarkanni S holds the Cambridge Linguaskill Business certification at CEFR B2 level.
+Sivaangayarkanni S completed the AWS DevOps Engineer Professional (DOP-C02) Prep Course on Udemy in 2026.
+Sivaangayarkanni S completed the Model Context Protocol course by Anthropic in 2026.
+Sivaangayarkanni S completed the AI Python for Beginners course by DeepLearning.AI in 2025.
+
+# ===== Achievements =====
+Sivaangayarkanni S's achievements include Zonal Level Achiever at the Women Who Master Hackathon (2026), Finalist in the Zoho Cliqtrix Contest (2026), Contributor to GSSoC'26, Finalist in the All-India Women-Only Startathon (2025), Finalist in the All-India Medical Hackathon at KPR College of Engineering (2024), 250+ LeetCode problems solved and a HackerRank Gold Star in C++.
+Sivaangayarkanni S was a Zonal Level Achiever at the Women Who Master Hackathon in 2026.
+Sivaangayarkanni S was a Finalist in the Zoho Cliqtrix Contest in 2026.
+Sivaangayarkanni S was a Contributor to GSSoC'26 (AI Agents and Open Source) in 2026.
+Sivaangayarkanni S was a Finalist in the All-India Women-Only Startathon in 2025.
+Sivaangayarkanni S was a Finalist in the All-India Medical Hackathon at KPR College of Engineering in 2024.
+Sivaangayarkanni S has solved more than 250 problems on LeetCode.
+Sivaangayarkanni S has a Gold Star in C++ on HackerRank and has solved more than 100 problems there.
+
+# ===== Projects =====
+Sivaangayarkanni S built these projects: Sentinel-AP, ZOWO, Athlete Lens, AeroPure, Kardia, Cloud Guard, Link Revive, CleanStatements, Trivy + Gitleaks Gates, the Grafana Monitoring Platform, Outbound Email Deliverability and a Personal Finance AI Assistant.
+Sivaangayarkanni S built Sentinel-AP (AI Agent Payment Guardrails), a smart security guardrail middleware between autonomous AI agents and the Razorpay payment gateway, built for the Razorpay Buildathon.
+Sentinel-AP, built by Sivaangayarkanni S, checks each AI agent payment intent with a policy gate (budget cap, velocity, SKU whitelist) and a bank-health gate, and returns decisions such as allow, hard block or queued.
+Sivaangayarkanni S's Sentinel-AP is live at https://sentinel-ap.vercel.app, with its API at https://sentinel-api-ecw9.onrender.com.
+Sivaangayarkanni S built ZOWO, a multi-tenant CRM monitor for Zoho, which was a Zoho Cliqtrix finalist project.
+ZOWO, built by Sivaangayarkanni S, has 57 Node.js REST endpoints, uses Zoho CRM OAuth for alerting into Zoho Cliq, and does tenant-aware monitoring across several Zoho workspaces.
+Sivaangayarkanni S built Athlete Lens, an ML product for school, college and grassroots sports coaches in India that needs only a stopwatch and how the session felt.
+Athlete Lens, built by Sivaangayarkanni S, gives a performance index, readiness score and 7-day injury-risk bands across 12 body regions on an interactive SVG body map, using FastAPI and scikit-learn.
+Sivaangayarkanni S's Athlete Lens live demo is at https://athlete-lens.vercel.app.
+Sivaangayarkanni S built AeroPure, a modular multi-stage exhaust filtration system that transforms vehicle exhaust into clean air through dynamic flow management and nano-scale molecular capture.
+Sivaangayarkanni S built the AeroPure 3D simulation with React Three Fiber and Three.js for the MSME Idea Hackathon 6.0, live at https://simulation-aeropure.vercel.app.
+Sivaangayarkanni S built AeroPure-PlantTwin, a digital twin and plant simulation in Python for the AeroPure modular resource-recovery exhaust purifier.
+Sivaangayarkanni S built Kardia, a system-level incident diagnosis tool for Linux, Kubernetes, VMs and bare metal, where eBPF agents watch the kernel and an analyzer explains incidents with evidence.
+Kardia, built by Sivaangayarkanni S, uses Go, eBPF/CO-RE, Kubernetes, Prometheus and PostgreSQL.
+Sivaangayarkanni S built Cloud Guard, a self-healing Python controller for AWS EKS that polls pods every 20 seconds and auto-restarts 5 failure states such as CrashLoopBackOff and ImagePullBackOff.
+Sivaangayarkanni S built Link Revive, an AI dead-link fixer and Chrome extension that restores broken links with about 95% fix accuracy using Wayback Machine lookups and OpenAI suggestions.
+Link Revive, built by Sivaangayarkanni S, uses Next.js, Fastify, BullMQ workers, Prisma/PostgreSQL and Redis caching.
+Sivaangayarkanni S built CleanStatements, a Python FinTech project that converts bank-statement PDFs into QuickBooks-ready transactions, mathematically verified against the bank's own running balance.
+Sivaangayarkanni S built Trivy + Gitleaks Gates, DevSecOps security gates where Gitleaks blocks leaked secrets and Trivy blocks fixable HIGH/CRITICAL vulnerabilities before deploying to Harbor and Nomad.
+Sivaangayarkanni S built the Grafana Monitoring Platform, an end-to-end DevOps pipeline with Linux scripting, a Dockerised Python app, GitHub Actions CI, Nomad deploys, Grafana Loki + Promtail log monitoring and MLflow tracking.
+Sivaangayarkanni S built Outbound Email Deliverability, a playbook for getting email into the inbox covering SPF, DKIM, DMARC, SMTP/TLS hardening, IP warm-up and bounce suppression.
+Sivaangayarkanni S built a Personal Finance AI Assistant in Next.js and TypeScript with Hugging Face expense categorisation, Chart.js insights and NextAuth/JWT authentication.
+
+# ===== Personal =====
+# Add everyday personal facts below, one per line, for example:
+# Sivaangayarkanni S's favourite hobby is <hobby>.
